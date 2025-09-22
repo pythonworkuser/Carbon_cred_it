@@ -1,1 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHarvest - Carbon Credit Platform for Farmers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'green-earth': '#2D5016',
+                        'green-leaf': '#4F7942',
+                        'green-fresh': '#8FBC8F',
+                        'brown-soil': '#8B4513',
+                        'blue-sky': '#87CEEB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234F7942' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-green-earth text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <svg class="h-8 w-8 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"/>
+                        </svg>
+                        <span class="font-bold text-xl">GreenHarvest</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('home')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-green-leaf transition-colors">Home</a>
+                        <a href="#" onclick="showPage('dashboard')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-green-leaf transition-colors">Dashboard</a>
+                        <a href="#" onclick="showPage('calculator')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-green-leaf transition-colors">Calculator</a>
+                        <a href="#" onclick="showPage('marketplace')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-green-leaf transition-colors">Marketplace</a>
+                        <a href="#" onclick="showPage('education')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-green-leaf transition-colors">Learn</a>
+                        <a href="#" onclick="showPage('community')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-green-leaf transition-colors">Community</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <select id="languageSelect" class="bg-green-leaf text-white rounded px-2 py-1 text-sm" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ta">தமிழ்</option>
+                    </select>
+                    <button onclick="showPage('profile')" class="bg-green-leaf hover:bg-green-fresh px-4 py-2 rounded-md text-sm font-medium transition-colors">Profile</button>
+                    <button class="md:hidden" onclick="toggleMobileMenu()">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-green-leaf">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-green-earth">Home</a>
+                <a href="#" onclick="showPage('dashboard')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-green-earth">Dashboard</a>
+                <a href="#" onclick="showPage('calculator')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-green-earth">Calculator</a>
+                <a href="#" onclick="showPage('marketplace')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-green-earth">Marketplace</a>
+                <a href="#" onclick="showPage('education')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-green-earth">Learn</a>
+                <a href="#" onclick="showPage('community')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-green-earth">Community</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <div id="homePage" class="page-content">
+            <!-- Hero Section -->
+            <section class="hero-pattern bg-gradient-to-r from-green-earth to-green-leaf text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">Turn Your Farm Into a Carbon Credit Goldmine</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in">Join thousands of farmers earning extra income by adopting sustainable practices and selling carbon credits</p>
+                        <div class="space-x-4">
+                            <button onclick="showPage('onboarding')" class="bg-white text-green-earth px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors">Get Started</button>
+                            <button onclick="showPage('education')" class="border-2 border-white text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-green-earth transition-colors">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">How Carbon Credits Work for Farmers</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-green-fresh rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🌱</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Adopt Sustainable Practices</h3>
+                            <p class="text-gray-600">Implement eco-friendly farming methods like organic farming, reduced tillage, and efficient water usage</p>
+                        </div>
+                        <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-green-fresh rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">📊</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Measure Carbon Impact</h3>
+                            <p class="text-gray-600">Use our tools to calculate how much carbon your farm sequesters and track your environmental impact</p>
+                        </div>
+                        <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-green-fresh rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">💰</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Earn Carbon Credits</h3>
+                            <p class="text-gray-600">Get verified carbon credits for your sustainable practices and sell them in our marketplace</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Stories -->
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Farmer Success Stories</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-fresh rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-xl">👨‍🌾</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Rajesh Kumar</h4>
+                                    <p class="text-sm text-gray-600">Punjab, India</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-4">"I earned ₹45,000 extra this year just by switching to organic farming and selling carbon credits!"</p>
+                            <div class="text-green-earth font-semibold">Credits Earned: 150 tons CO₂</div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-fresh rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-xl">👩‍🌾</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Priya Sharma</h4>
+                                    <p class="text-sm text-gray-600">Maharashtra, India</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-4">"The platform made it so easy to understand and start earning from sustainable farming practices."</p>
+                            <div class="text-green-earth font-semibold">Credits Earned: 200 tons CO₂</div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-fresh rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-xl">👨‍🌾</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Murugan Ravi</h4>
+                                    <p class="text-sm text-gray-600">Tamil Nadu, India</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-4">"Water-efficient irrigation helped me save costs and earn carbon credits. Double benefit!"</p>
+                            <div class="text-green-earth font-semibold">Credits Earned: 120 tons CO₂</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-16 bg-green-earth text-white">
+                <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold mb-6">Ready to Start Earning from Your Farm?</h2>
+                    <p class="text-xl mb-8">Join over 10,000 farmers already earning extra income through sustainable practices</p>
+                    <button onclick="showPage('onboarding')" class="bg-white text-green-earth px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors">Start Your Journey Today</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Onboarding Page -->
+        <div id="onboardingPage" class="page-content hidden">
+            <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-4">Welcome to GreenHarvest</h1>
+                        <p class="text-lg text-gray-600">Let's set up your farmer profile in just a few steps</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-earth text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">1</div>
+                                <span class="text-sm font-medium">Personal Info</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold mr-3">2</div>
+                                <span class="text-sm font-medium text-gray-500">Farm Details</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold mr-3">3</div>
+                                <span class="text-sm font-medium text-gray-500">Verification</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-earth h-2 rounded-full" style="width: 33%"></div>
+                        </div>
+                    </div>
+
+                    <form id="onboardingForm" onsubmit="handleOnboarding(event)">
+                        <div id="step1" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                    <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">State *</label>
+                                    <select required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                        <option value="">Select State</option>
+                                        <option value="punjab">Punjab</option>
+                                        <option value="haryana">Haryana</option>
+                                        <option value="maharashtra">Maharashtra</option>
+                                        <option value="karnataka">Karnataka</option>
+                                        <option value="tamilnadu">Tamil Nadu</option>
+                                        <option value="andhra">Andhra Pradesh</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">District *</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Language</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                    <option value="en">English</option>
+                                    <option value="hi">हिंदी</option>
+                                    <option value="te">తెలుగు</option>
+                                    <option value="ta">தமிழ்</option>
+                                    <option value="kn">ಕನ್ನಡ</option>
+                                    <option value="mr">मराठी</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-8">
+                            <button type="button" onclick="showPage('home')" class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Back</button>
+                            <button type="submit" class="px-6 py-2 bg-green-earth text-white rounded-md hover:bg-green-leaf">Continue</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page-content hidden">
+            <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Farmer Dashboard</h1>
+                    <p class="text-gray-600">Welcome back, Rajesh! Here's your carbon credit overview.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-green-100 rounded-lg">
+                                <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Verified Credits</p>
+                                <p class="text-2xl font-semibold text-gray-900">150.5 tons</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-yellow-100 rounded-lg">
+                                <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Pending Credits</p>
+                                <p class="text-2xl font-semibold text-gray-900">45.2 tons</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-blue-100 rounded-lg">
+                                <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Total Earnings</p>
+                                <p class="text-2xl font-semibold text-gray-900">₹45,150</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-purple-100 rounded-lg">
+                                <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Sustainability Score</p>
+                                <p class="text-2xl font-semibold text-gray-900">85/100</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Activity -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Carbon Credits Over Time</h3>
+                        <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                            <div class="text-center">
+                                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                                </svg>
+                                <p class="text-gray-500">Interactive chart showing your carbon credit accumulation over the past 12 months</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Credits Verified</p>
+                                    <p class="text-xs text-gray-600">25.5 tons CO₂ verified for organic farming practices</p>
+                                </div>
+                                <span class="text-xs text-gray-500">2 days ago</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Payment Received</p>
+                                    <p class="text-xs text-gray-600">₹7,650 for 25.5 tons sold to EcoTech Corp</p>
+                                </div>
+                                <span class="text-xs text-gray-500">3 days ago</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                                <div class="w-2 h-2 bg-yellow-500 rounded-full mr-3"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Data Submitted</p>
+                                    <p class="text-xs text-gray-600">Monthly farm data uploaded for verification</p>
+                                </div>
+                                <span class="text-xs text-gray-500">1 week ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <button onclick="showPage('calculator')" class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                <span class="text-green-600">🧮</span>
+                            </div>
+                            <span class="text-sm font-medium">Calculate Credits</span>
+                        </button>
+                        <button onclick="showPage('marketplace')" class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-center">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                <span class="text-blue-600">🏪</span>
+                            </div>
+                            <span class="text-sm font-medium">Sell Credits</span>
+                        </button>
+                        <button onclick="showDataEntry()" class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-center">
+                            <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                <span class="text-purple-600">📊</span>
+                            </div>
+                            <span class="text-sm font-medium">Submit Data</span>
+                        </button>
+                        <button onclick="showPage('education')" class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-center">
+                            <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                <span class="text-yellow-600">📚</span>
+                            </div>
+                            <span class="text-sm font-medium">Learn More</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Page -->
+        <div id="calculatorPage" class="page-content hidden">
+            <div class="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-4">Carbon Credit Calculator</h1>
+                        <p class="text-lg text-gray-600">Calculate your potential carbon credits based on your farming practices</p>
+                    </div>
+
+                    <form id="calculatorForm" onsubmit="calculateCredits(event)">
+                        <div class="space-y-8">
+                            <!-- Farm Size -->
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Farm Information</h3>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Total Farm Area (acres)</label>
+                                        <input type="number" id="farmArea" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth" placeholder="e.g., 10">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Primary Crop Type</label>
+                                        <select id="cropType" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                            <option value="">Select Crop</option>
+                                            <option value="rice">Rice</option>
+                                            <option value="wheat">Wheat</option>
+                                            <option value="corn">Corn</option>
+                                            <option value="sugarcane">Sugarcane</option>
+                                            <option value="cotton">Cotton</option>
+                                            <option value="vegetables">Vegetables</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sustainable Practices -->
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Sustainable Practices</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="organicFarming" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label for="organicFarming" class="ml-2 block text-sm text-gray-900">Organic Farming (No synthetic fertilizers/pesticides)</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="coverCrops" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label for="coverCrops" class="ml-2 block text-sm text-gray-900">Cover Crops/Green Manure</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="reducedTillage" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label for="reducedTillage" class="ml-2 block text-sm text-gray-900">Reduced/No-Till Farming</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="cropRotation" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label for="cropRotation" class="ml-2 block text-sm text-gray-900">Crop Rotation</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="waterEfficient" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label for="waterEfficient" class="ml-2 block text-sm text-gray-900">Water-Efficient Irrigation (Drip/Sprinkler)</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="agroforestry" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label for="agroforestry" class="ml-2 block text-sm text-gray-900">Agroforestry/Tree Planting</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Resource Usage -->
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Resource Usage (Annual)</h3>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Fertilizer Usage (kg/acre)</label>
+                                        <input type="number" id="fertilizerUsage" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth" placeholder="e.g., 50">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Water Usage (liters/acre/day)</label>
+                                        <input type="number" id="waterUsage" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth" placeholder="e.g., 1000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 text-center">
+                            <button type="submit" class="bg-green-earth text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-green-leaf transition-colors">Calculate My Carbon Credits</button>
+                        </div>
+                    </form>
+
+                    <!-- Results Section -->
+                    <div id="calculatorResults" class="hidden mt-8 p-6 bg-green-50 rounded-lg">
+                        <h3 class="text-xl font-semibold text-green-earth mb-4">Your Carbon Credit Potential</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-green-earth" id="annualCredits">0</div>
+                                <div class="text-sm text-gray-600">Annual Credits (tons CO₂)</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-green-earth" id="potentialEarnings">₹0</div>
+                                <div class="text-sm text-gray-600">Potential Annual Earnings</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-green-earth" id="sustainabilityScore">0</div>
+                                <div class="text-sm text-gray-600">Sustainability Score</div>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <button onclick="showPage('onboarding')" class="bg-green-earth text-white px-6 py-2 rounded-lg hover:bg-green-leaf transition-colors mr-4">Start Earning Credits</button>
+                            <button onclick="showPage('education')" class="border border-green-earth text-green-earth px-6 py-2 rounded-lg hover:bg-green-earth hover:text-white transition-colors">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marketplace Page -->
+        <div id="marketplacePage" class="page-content hidden">
+            <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Carbon Credit Marketplace</h1>
+                    <p class="text-gray-600">Sell your verified carbon credits to buyers worldwide</p>
+                </div>
+
+                <!-- Market Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-green-earth">₹300</div>
+                        <div class="text-sm text-gray-600">Current Price/ton</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-blue-600">1,250</div>
+                        <div class="text-sm text-gray-600">Active Buyers</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-purple-600">45,000</div>
+                        <div class="text-sm text-gray-600">Credits Traded</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-yellow-600">98%</div>
+                        <div class="text-sm text-gray-600">Success Rate</div>
+                    </div>
+                </div>
+
+                <!-- Your Credits -->
+                <div class="bg-white rounded-lg shadow mb-8">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900">Your Available Credits</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Organic Farming Credits</h3>
+                                        <p class="text-sm text-gray-600">Verified on March 15, 2024</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Verified</span>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="text-2xl font-bold text-gray-900">75.5 tons CO₂</div>
+                                    <div class="text-sm text-gray-600">Estimated value: ₹22,650</div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="sellCredits('organic')" class="flex-1 bg-green-earth text-white px-4 py-2 rounded-md hover:bg-green-leaf transition-colors">Sell Now</button>
+                                    <button onclick="auctionCredits('organic')" class="flex-1 border border-green-earth text-green-earth px-4 py-2 rounded-md hover:bg-green-earth hover:text-white transition-colors">Auction</button>
+                                </div>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Water Conservation Credits</h3>
+                                        <p class="text-sm text-gray-600">Verified on March 10, 2024</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Verified</span>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="text-2xl font-bold text-gray-900">45.2 tons CO₂</div>
+                                    <div class="text-sm text-gray-600">Estimated value: ₹13,560</div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="sellCredits('water')" class="flex-1 bg-green-earth text-white px-4 py-2 rounded-md hover:bg-green-leaf transition-colors">Sell Now</button>
+                                    <button onclick="auctionCredits('water')" class="flex-1 border border-green-earth text-green-earth px-4 py-2 rounded-md hover:bg-green-earth hover:text-white transition-colors">Auction</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Buyers -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900">Active Buyers</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-blue-600 font-semibold">EC</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">EcoTech Corporation</h4>
+                                        <p class="text-sm text-gray-600">Technology • Verified Buyer</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-gray-900">₹310/ton</div>
+                                    <div class="text-sm text-gray-600">Looking for 500+ tons</div>
+                                </div>
+                                <button onclick="contactBuyer('ecotech')" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">Contact</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-green-600 font-semibold">GS</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Green Solutions Ltd</h4>
+                                        <p class="text-sm text-gray-600">Sustainability • Verified Buyer</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-gray-900">₹295/ton</div>
+                                    <div class="text-sm text-gray-600">Looking for 200+ tons</div>
+                                </div>
+                                <button onclick="contactBuyer('greensolutions')" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">Contact</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-purple-600 font-semibold">CI</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Carbon Impact Fund</h4>
+                                        <p class="text-sm text-gray-600">Investment • Verified Buyer</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-gray-900">₹320/ton</div>
+                                    <div class="text-sm text-gray-600">Looking for 1000+ tons</div>
+                                </div>
+                                <button onclick="contactBuyer('carbonimpact')" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">Contact</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Page -->
+        <div id="educationPage" class="page-content hidden">
+            <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">Learn About Carbon Credits</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Everything you need to know about earning money through sustainable farming</p>
+                </div>
+
+                <!-- Video Section -->
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Getting Started Video</h2>
+                    <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="w-20 h-20 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
+                            </svg>
+                            <p class="text-gray-600">Interactive video explaining carbon credits for farmers</p>
+                            <button class="mt-4 bg-green-earth text-white px-6 py-2 rounded-lg hover:bg-green-leaf transition-colors">Play Video</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg">
+                            <button onclick="toggleFAQ('faq1')" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                                <span class="font-medium text-gray-900">What are carbon credits and how do they work?</span>
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="faq1" class="hidden px-6 pb-4">
+                                <p class="text-gray-600">Carbon credits are certificates that represent the removal or reduction of one ton of carbon dioxide from the atmosphere. When you adopt sustainable farming practices that sequester carbon or reduce emissions, you can earn these credits and sell them to companies looking to offset their carbon footprint.</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg">
+                            <button onclick="toggleFAQ('faq2')" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                                <span class="font-medium text-gray-900">How much money can I earn from carbon credits?</span>
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="faq2" class="hidden px-6 pb-4">
+                                <p class="text-gray-600">Earnings vary based on your farm size, practices, and market prices. On average, farmers earn ₹250-350 per ton of CO₂. A 10-acre farm with good sustainable practices can generate 50-150 tons annually, earning ₹12,500-52,500 extra income per year.</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg">
+                            <button onclick="toggleFAQ('faq3')" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                                <span class="font-medium text-gray-900">What sustainable practices generate the most credits?</span>
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="faq3" class="hidden px-6 pb-4">
+                                <p class="text-gray-600">The highest-earning practices include: organic farming (no synthetic inputs), cover cropping, reduced/no-till farming, agroforestry, and efficient water management. Combining multiple practices maximizes your carbon sequestration potential.</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg">
+                            <button onclick="toggleFAQ('faq4')" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                                <span class="font-medium text-gray-900">How long does verification take?</span>
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="faq4" class="hidden px-6 pb-4">
+                                <p class="text-gray-600">Initial verification typically takes 30-60 days. We use satellite monitoring, soil testing, and third-party verification to ensure accuracy. Once verified, subsequent measurements are faster, usually 15-30 days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Center -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-green-100 flex items-center justify-center">
+                            <span class="text-6xl">🌱</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Organic Farming Guide</h3>
+                            <p class="text-gray-600 mb-4">Complete guide to transitioning to organic farming and maximizing carbon sequestration</p>
+                            <button onclick="showArticle('organic')" class="text-green-earth font-medium hover:text-green-leaf">Read More →</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-blue-100 flex items-center justify-center">
+                            <span class="text-6xl">💧</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Water Conservation</h3>
+                            <p class="text-gray-600 mb-4">Learn efficient irrigation techniques that save water and earn carbon credits</p>
+                            <button onclick="showArticle('water')" class="text-green-earth font-medium hover:text-green-leaf">Read More →</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-brown-100 flex items-center justify-center">
+                            <span class="text-6xl">🌾</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Soil Health Management</h3>
+                            <p class="text-gray-600 mb-4">Improve soil carbon storage through better management practices</p>
+                            <button onclick="showArticle('soil')" class="text-green-earth font-medium hover:text-green-leaf">Read More →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Page -->
+        <div id="communityPage" class="page-content hidden">
+            <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-4">Farmer Community</h1>
+                    <p class="text-lg text-gray-600">Connect with fellow farmers, share experiences, and learn together</p>
+                </div>
+
+                <!-- Community Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-green-earth">12,450</div>
+                        <div class="text-sm text-gray-600">Active Farmers</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-blue-600">850</div>
+                        <div class="text-sm text-gray-600">Success Stories</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-purple-600">2,340</div>
+                        <div class="text-sm text-gray-600">Forum Posts</div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <div class="text-2xl font-bold text-yellow-600">156</div>
+                        <div class="text-sm text-gray-600">Expert Advisors</div>
+                    </div>
+                </div>
+
+                <!-- Forum Section -->
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-lg shadow">
+                            <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                                <h2 class="text-xl font-semibold text-gray-900">Recent Discussions</h2>
+                                <button onclick="createPost()" class="bg-green-earth text-white px-4 py-2 rounded-md hover:bg-green-leaf transition-colors">New Post</button>
+                            </div>
+                            <div class="divide-y divide-gray-200">
+                                <div class="p-6">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                            <span class="text-green-600 font-semibold">RK</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-2">
+                                                <h4 class="font-semibold text-gray-900">Rajesh Kumar</h4>
+                                                <span class="text-sm text-gray-500">2 hours ago</span>
+                                            </div>
+                                            <h3 class="text-lg font-medium text-gray-900 mb-2">Best practices for organic rice farming?</h3>
+                                            <p class="text-gray-600 mb-3">I'm transitioning my 15-acre rice farm to organic methods. Looking for advice on natural pest control and soil management...</p>
+                                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                                <button class="hover:text-green-earth">👍 12 likes</button>
+                                                <button class="hover:text-green-earth">💬 8 replies</button>
+                                                <button class="hover:text-green-earth">🔗 Share</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <span class="text-blue-600 font-semibold">PS</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-2">
+                                                <h4 class="font-semibold text-gray-900">Priya Sharma</h4>
+                                                <span class="text-sm text-gray-500">5 hours ago</span>
+                                            </div>
+                                            <h3 class="text-lg font-medium text-gray-900 mb-2">Drip irrigation setup costs and benefits</h3>
+                                            <p class="text-gray-600 mb-3">Sharing my experience with drip irrigation installation. Initial cost was ₹80,000 for 10 acres, but water savings are incredible...</p>
+                                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                                <button class="hover:text-green-earth">👍 25 likes</button>
+                                                <button class="hover:text-green-earth">💬 15 replies</button>
+                                                <button class="hover:text-green-earth">🔗 Share</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                                            <span class="text-purple-600 font-semibold">MR</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-2">
+                                                <h4 class="font-semibold text-gray-900">Murugan Ravi</h4>
+                                                <span class="text-sm text-gray-500">1 day ago</span>
+                                            </div>
+                                            <h3 class="text-lg font-medium text-gray-900 mb-2">Carbon credit verification process</h3>
+                                            <p class="text-gray-600 mb-3">Just completed my first verification! Here's what the process looked like and tips for other farmers...</p>
+                                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                                <button class="hover:text-green-earth">👍 18 likes</button>
+                                                <button class="hover:text-green-earth">💬 12 replies</button>
+                                                <button class="hover:text-green-earth">🔗 Share</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Top Contributors -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Top Contributors</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-yellow-600 text-sm font-semibold">1</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-900">Suresh Patel</div>
+                                        <div class="text-sm text-gray-600">450 helpful answers</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <span class="text-gray-600 text-sm font-semibold">2</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-900">Anita Singh</div>
+                                        <div class="text-sm text-gray-600">380 helpful answers</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                        <span class="text-orange-600 text-sm font-semibold">3</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-900">Ravi Kumar</div>
+                                        <div class="text-sm text-gray-600">320 helpful answers</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Support -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Need Help?</h3>
+                            <div class="space-y-3">
+                                <button onclick="startChat()" class="w-full bg-green-earth text-white px-4 py-2 rounded-md hover:bg-green-leaf transition-colors">💬 Live Chat Support</button>
+                                <button onclick="callSupport()" class="w-full border border-green-earth text-green-earth px-4 py-2 rounded-md hover:bg-green-earth hover:text-white transition-colors">📞 Call Support</button>
+                                <button onclick="showPage('education')" class="w-full border border-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors">📚 Knowledge Base</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page-content hidden">
+            <div class="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl text-green-600">👨‍🌾</span>
+                        </div>
+                        <h1 class="text-2xl font-bold text-gray-900">Rajesh Kumar</h1>
+                        <p class="text-gray-600">Organic Farmer • Punjab, India</p>
+                        <div class="flex justify-center space-x-4 mt-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Verified Farmer</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Premium Member</span>
+                        </div>
+                    </div>
+
+                    <!-- Profile Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-earth">150.5</div>
+                            <div class="text-sm text-gray-600">Total Credits (tons)</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">₹45,150</div>
+                            <div class="text-sm text-gray-600">Total Earnings</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">15</div>
+                            <div class="text-sm text-gray-600">Farm Area (acres)</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-yellow-600">85</div>
+                            <div class="text-sm text-gray-600">Sustainability Score</div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Form -->
+                    <form onsubmit="updateProfile(event)">
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" value="Rajesh Kumar" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel" value="+91 98765 43210" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" value="rajesh.kumar@email.com" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Farm Area (acres)</label>
+                                    <input type="number" value="15" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Primary Crop</label>
+                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                                        <option value="rice" selected>Rice</option>
+                                        <option value="wheat">Wheat</option>
+                                        <option value="corn">Corn</option>
+                                        <option value="sugarcane">Sugarcane</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Farming Practices</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" checked class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label class="ml-2 text-sm text-gray-900">Organic Farming</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" checked class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label class="ml-2 text-sm text-gray-900">Drip Irrigation</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label class="ml-2 text-sm text-gray-900">Cover Crops</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" checked class="h-4 w-4 text-green-earth focus:ring-green-earth border-gray-300 rounded">
+                                        <label class="ml-2 text-sm text-gray-900">Crop Rotation</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-8">
+                            <button type="button" onclick="showPage('dashboard')" class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancel</button>
+                            <button type="submit" class="px-6 py-2 bg-green-earth text-white rounded-md hover:bg-green-leaf">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" onclick="closeModal()">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div id="modalContent" class="bg-white rounded-lg max-w-md w-full p-6" onclick="event.stopPropagation()">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentPage = 'home';
+        let currentLanguage = 'en';
+
+        // Language translations
+        const translations = {
+            en: {
+                title: "GreenHarvest - Carbon Credit Platform for Farmers",
+                hero_title: "Turn Your Farm Into a Carbon Credit Goldmine",
+                hero_subtitle: "Join thousands of farmers earning extra income by adopting sustainable practices and selling carbon credits"
+            },
+            hi: {
+                title: "ग्रीनहार्वेस्ट - किसानों के लिए कार्बन क्रेडिट प्लेटफॉर्म",
+                hero_title: "अपने खेत को कार्बन क्रेडिट की सोने की खान बनाएं",
+                hero_subtitle: "हजारों किसानों के साथ जुड़ें जो टिकाऊ प्रथाओं को अपनाकर और कार्बन क्रेडिट बेचकर अतिरिक्त आय अर्जित कर रहे हैं"
+            }
+        };
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('fade-in');
+                currentPage = pageId;
+            }
+            
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Language change
+        function changeLanguage() {
+            const select = document.getElementById('languageSelect');
+            currentLanguage = select.value;
+            // In a real app, this would update all text content
+            console.log('Language changed to:', currentLanguage);
+        }
+
+        // Onboarding form
+        function handleOnboarding(event) {
+            event.preventDefault();
+            // Simulate form processing
+            setTimeout(() => {
+                showModal('Success!', 'Your profile has been created successfully. Welcome to GreenHarvest!', () => {
+                    showPage('dashboard');
+                });
+            }, 1000);
+        }
+
+        // Calculator
+        function calculateCredits(event) {
+            event.preventDefault();
+            
+            const farmArea = parseFloat(document.getElementById('farmArea').value) || 0;
+            const organicFarming = document.getElementById('organicFarming').checked;
+            const coverCrops = document.getElementById('coverCrops').checked;
+            const reducedTillage = document.getElementById('reducedTillage').checked;
+            const cropRotation = document.getElementById('cropRotation').checked;
+            const waterEfficient = document.getElementById('waterEfficient').checked;
+            const agroforestry = document.getElementById('agroforestry').checked;
+            
+            // Simple calculation logic
+            let baseCredits = farmArea * 2; // Base 2 tons per acre
+            let multiplier = 1;
+            
+            if (organicFarming) multiplier += 0.5;
+            if (coverCrops) multiplier += 0.3;
+            if (reducedTillage) multiplier += 0.2;
+            if (cropRotation) multiplier += 0.2;
+            if (waterEfficient) multiplier += 0.3;
+            if (agroforestry) multiplier += 0.4;
+            
+            const annualCredits = Math.round(baseCredits * multiplier);
+            const potentialEarnings = annualCredits * 300; // ₹300 per ton
+            const sustainabilityScore = Math.min(100, Math.round(multiplier * 50));
+            
+            // Display results
+            document.getElementById('annualCredits').textContent = annualCredits;
+            document.getElementById('potentialEarnings').textContent = '₹' + potentialEarnings.toLocaleString();
+            document.getElementById('sustainabilityScore').textContent = sustainabilityScore + '/100';
+            document.getElementById('calculatorResults').classList.remove('hidden');
+            
+            // Scroll to results
+            document.getElementById('calculatorResults').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Marketplace functions
+        function sellCredits(type) {
+            showModal('Sell Credits', `Are you sure you want to sell your ${type} credits at current market price?`, () => {
+                showModal('Success!', 'Your credits have been listed for sale. You will be notified when a buyer is found.');
+            });
+        }
+
+        function auctionCredits(type) {
+            showModal('Auction Credits', `Your ${type} credits will be put up for auction. Set your minimum price:`, null, true);
+        }
+
+        function contactBuyer(buyerId) {
+            showModal('Contact Buyer', 'A message has been sent to the buyer. They will contact you within 24 hours.');
+        }
+
+        // Education functions
+        function toggleFAQ(faqId) {
+            const faq = document.getElementById(faqId);
+            faq.classList.toggle('hidden');
+        }
+
+        function showArticle(articleType) {
+            showModal('Article', `This would open the ${articleType} farming guide in a new window.`);
+        }
+
+        // Community functions
+        function createPost() {
+            showModal('Create Post', 'Post creation form would appear here with title, content, and category fields.', null, true);
+        }
+
+        function startChat() {
+            showModal('Live Chat', 'Connecting you to a support agent...', () => {
+                showModal('Chat Started', 'You are now connected to Agent Priya. How can we help you today?');
+            });
+        }
+
+        function callSupport() {
+            showModal('Call Support', 'Support Helpline: 1800-123-4567\nAvailable 24/7 in multiple languages');
+        }
+
+        // Profile functions
+        function updateProfile(event) {
+            event.preventDefault();
+            showModal('Success!', 'Your profile has been updated successfully.');
+        }
+
+        // Data entry
+        function showDataEntry() {
+            showModal('Submit Farm Data', 'This would open a form to submit monthly farm data including crop yields, water usage, fertilizer application, etc.', null, true);
+        }
+
+        // Modal functions
+        function showModal(title, message, callback = null, hasForm = false) {
+            const overlay = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+            
+            let modalHTML = `
+                <div class="text-center">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">${title}</h3>
+                    <p class="text-gray-600 mb-6">${message}</p>
+            `;
+            
+            if (hasForm) {
+                modalHTML += `
+                    <div class="space-y-4 mb-6">
+                        <input type="text" placeholder="Enter details..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-earth">
+                    </div>
+                `;
+            }
+            
+            modalHTML += `
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="closeModal()" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Close</button>
+            `;
+            
+            if (callback) {
+                modalHTML += `<button onclick="closeModal(); (${callback})()" class="px-4 py-2 bg-green-earth text-white rounded-md hover:bg-green-leaf">Confirm</button>`;
+            }
+            
+            modalHTML += `
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = modalHTML;
+            overlay.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+
+        // Handle clicks outside modal
+        document.addEventListener('click', function(event) {
+            if (event.target.id === 'modalOverlay') {
+                closeModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9832947943987eb2',t:'MTc1ODU1MjI2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
 
